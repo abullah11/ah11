@@ -1,0 +1,230 @@
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 250px;
+  height: calc(100vh - 70px);
+  background: rgba(13, 14, 21, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 99;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+  will-change: width, transform;
+}
+
+.sidebar.collapsed {
+  width: 75px;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-menu li {
+  position: relative;
+  padding: 0 12px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+  will-change: color, background;
+}
+
+.sidebar-menu a i {
+  font-size: 1.3rem;
+  min-width: 24px;
+  margin-right: 14px;
+  transition: margin 0.3s ease, color 0.2s ease;
+}
+
+.sidebar.collapsed .sidebar-menu a i {
+  margin-right: 0;
+}
+
+.sidebar-menu a span {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.sidebar.collapsed .sidebar-menu a span {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+}
+
+.sidebar-menu a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(3px);
+}
+
+.sidebar-menu li.active a {
+  color: #fff;
+  background: rgba(230, 81, 0, 0.15);
+  border: 1px solid rgba(230, 81, 0, 0.25);
+  box-shadow: inset 0 0 10px rgba(230, 81, 0, 0.05);
+}
+
+.sidebar-menu li.active a i {
+  color: var(--accent-orange);
+}
+
+/* Badge styling */
+.badge {
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: auto;
+  box-shadow: 0 0 8px rgba(230, 81, 0, 0.5);
+  transition: opacity 0.2s ease;
+}
+
+.sidebar.collapsed .badge {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 0.65rem;
+  padding: 1px 4px;
+}
+
+.badge.badge-new {
+  background: linear-gradient(135deg, #ff6200, #ff0055);
+  font-size: 0.65rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.sidebar.collapsed .badge-new {
+  display: none;
+}
+
+/* Submenu layout inside sidebar */
+.submenu {
+  list-style: none;
+  padding-left: 38px;
+  margin-top: 4px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-menu li.expanded .submenu {
+  display: flex;
+}
+
+.sidebar.collapsed .submenu {
+  display: none !important;
+}
+
+.submenu a {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.submenu-toggle-icon {
+  margin-left: auto;
+  font-size: 0.8rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sidebar-menu li.expanded .submenu-toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* Hide submenu toggle icon when sidebar is collapsed */
+.sidebar.collapsed .submenu-toggle-icon {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Sidebar toggle button (at the bottom) */
+.sidebar-footer {
+  padding: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-collapse-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.sidebar-collapse-btn i {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-collapse-btn i {
+  transform: rotate(180deg);
+}
+
+.sidebar.collapsed .sidebar-collapse-btn span {
+  display: none;
+}
+
+/* Main Content Adjustment when Sidebar is present */
+.main-content {
+  margin-left: 250px;
+  padding-top: 70px;
+  min-height: 100vh;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: calc(100% - 250px);
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 75px;
+  width: calc(100% - 75px);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.mobile-show {
+    transform: translateX(0);
+    width: 250px;
+  }
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}

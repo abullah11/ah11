@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel - Manage users, roles, and system settings">
+  <title>Admin Panel - ConvertX</title>
+
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="../index.html" class="logo">Convert<span>X</span></a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../index.html">Convert</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li class="active"><a href="admin.html">Admin Panel</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="user-profile">
+        <div class="profile-avatar" id="navProfileAvatar">
+          <img src="" alt="Profile" id="navProfileImg">
+          <i class="ph ph-user"></i>
+        </div>
+        <div class="profile-info">
+          <span class="profile-name" id="navProfileName">Admin User</span>
+          <span class="profile-role" id="navProfileRole">مسؤول</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 02 Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html">
+          <i class="ph ph-layout"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="active">
+        <a href="admin.html">
+          <i class="ph ph-shield-check"></i>
+          <span>Admin Panel</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-users"></i>
+          <span>User Management</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="admin.html#users">All Users</a></li>
+          <li><a href="admin.html#roles">Roles & Permissions</a></li>
+          <li><a href="admin.html#activity">User Activity</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-gear"></i>
+          <span>System Settings</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="admin.html#general">General Settings</a></li>
+          <li><a href="admin.html#security">Security</a></li>
+          <li><a href="admin.html#api">API Configuration</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="settings.html">
+          <i class="ph ph-user-gear"></i>
+          <span>My Settings</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    <div class="admin-header">
+      <h1>Admin Panel</h1>
+      <p>Manage users, roles, and system settings</p>
+    </div>
+
+    <div class="content-container">
+      <!-- Stats Cards -->
+      <div class="stats-cards-grid">
+        <div class="stat-card-widget glass-panel">
+          <div class="widget-header">
+            <span>Total Users</span>
+            <i class="ph ph-users icon-total"></i>
+          </div>
+          <h2 id="totalUsers">0</h2>
+          <span class="widget-trend green-trend"><i class="ph ph-trend-up"></i> Active</span>
+        </div>
+
+        <div class="stat-card-widget glass-panel">
+          <div class="widget-header">
+            <span>Admins</span>
+            <i class="ph ph-shield-check icon-admins"></i>
+          </div>
+          <h2 id="totalAdmins">0</h2>
+          <span class="widget-trend">System Administrators</span>
+        </div>
+
+        <div class="stat-card-widget glass-panel">
+          <div class="widget-header">
+            <span>Managers</span>
+            <i class="ph ph-crown icon-managers"></i>
+          </div>
+          <h2 id="totalManagers">0</h2>
+          <span class="widget-trend">Project Managers</span>
+        </div>
+
+        <div class="stat-card-widget glass-panel">
+          <div class="widget-header">
+            <span>Supervisors</span>
+            <i class="ph ph-eye icon-supervisors"></i>
+          </div>
+          <h2 id="totalSupervisors">0</h2>
+          <span class="widget-trend">Content Supervisors</span>
+        </div>
+      </div>
+
+      <!-- Users Management Section -->
+      <div class="glass-panel admin-section" id="usersSection">
+        <div class="section-header">
+          <h3><i class="ph ph-users"></i> User Management</h3>
+          <button class="btn-primary" id="btnAddUser">
+            <i class="ph ph-plus"></i> Add New User
+          </button>
+        </div>
+
+        <div class="table-card-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Users will be populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Roles & Permissions Section -->
+      <div class="glass-panel admin-section" id="rolesSection">
+        <div class="section-header">
+          <h3><i class="ph ph-key"></i> Roles & Permissions</h3>
+          <button class="btn-primary" id="btnAddRole">
+            <i class="ph ph-plus"></i> Add New Role
+          </button>
+        </div>
+
+        <div class="roles-grid" id="rolesGrid">
+          <!-- Roles will be populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- User Modal -->
+  <div class="modal" id="userModal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Add New User</h3>
+        <button class="modal-close" id="closeUserModal"><i class="ph ph-x"></i></button>
+      </div>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="userName">Full Name</label>
+          <input type="text" id="userName" required>
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email Address</label>
+          <input type="email" id="userEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Role</label>
+          <select id="userRole" required>
+            <option value="user">User</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userStatus">Status</label>
+          <select id="userStatus" required>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelUserBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read the latest updates, developer guides, media optimization insights, and industry news from the ConvertX blog.">
+  <title>Blog - ConvertX</title>
+  
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/extra-pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="../index.html" class="logo">Convert<span>X</span></a>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="../index.html">Convert</a></li>
+      <li><a href="ai-enhance.html">AI Enhance</a></li>
+      
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="../index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="../index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="../index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="../index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="api.html">API</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- 02 Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html">
+          <i class="ph ph-layout"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-arrows-left-right"></i>
+          <span>Convert</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="../index.html?type=video">Video Converter</a></li>
+          <li><a href="../index.html?type=audio">Audio Converter</a></li>
+          <li><a href="../index.html?type=image">Image Converter</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="ai-enhance.html#video">
+          <i class="ph ph-video-camera"></i>
+          <span>AI Video</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#audio">
+          <i class="ph ph-microphone-stage"></i>
+          <span>AI Audio</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#image">
+          <i class="ph ph-image"></i>
+          <span>AI Image</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="history.html">
+          <i class="ph ph-clock-counter-clockwise"></i>
+          <span>History</span>
+          <span class="badge">12</span>
+        </a>
+      </li>
+      <li>
+        <a href="api-keys.html">
+          <i class="ph ph-key"></i>
+          <span>API Keys</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html">
+          <i class="ph ph-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <section class="extra-hero" id="hero">
+      <div id="particle-background"></div>
+      <div class="hero-container">
+        <div class="badge-pill">Articles & Insights</div>
+        <h1>ConvertX Blog</h1>
+        <p>Stay up to date with deep technical guides, format workflows, and advanced AI media enhancement engineering breakthroughs.</p>
+      </div>
+    </section>
+
+    <div class="content-container" style="padding-top: 10px;">
+      
+      <!-- Blog Grid -->
+      <div class="blog-grid">
+        <!-- Post 1 -->
+        <div class="glass-panel blog-card glow-orange-hover">
+          <div class="blog-image">
+            <i class="ph ph-magic-wand"></i>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="ph ph-calendar"></i> June 8, 2026</span>
+              <span><i class="ph ph-tag"></i> AI Studio</span>
+            </div>
+            <h3>How AI is Revolutionizing Video Upscaling & Frame Rates</h3>
+            <p>Explore the deep learning mechanics behind Real-ESRGAN and frame interpolation models. Learn how we upscale standard video content to 4K 60FPS seamlessly on our GPU workers.</p>
+            <a href="#" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="glass-panel blog-card glow-blue-hover">
+          <div class="blog-image" style="background: linear-gradient(135deg, rgba(0, 136, 255, 0.2), rgba(130, 13, 242, 0.2));">
+            <i class="ph ph-shield-check"></i>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="ph ph-calendar"></i> May 24, 2026</span>
+              <span><i class="ph ph-tag"></i> Security</span>
+            </div>
+            <h3>Securing Enterprise Media: AES Encryption & Auto-Deletion</h3>
+            <p>A deep dive into our safety infrastructure. Understand how metadata stripping, active session monitoring, and standard auto-purge routines keep your creative files entirely private.</p>
+            <a href="#" class="blog-read-more" style="color: var(--accent-blue);">Read Article <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="glass-panel blog-card glow-orange-hover">
+          <div class="blog-image">
+            <i class="ph ph-music-notes"></i>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="ph ph-calendar"></i> April 15, 2026</span>
+              <span><i class="ph ph-tag"></i> Audio</span>
+            </div>
+            <h3>Demucs v4: Isolating Audio Vocals with Machine Learning</h3>
+            <p>Learn how to separate vocal tracks, drum beats, and instrumentals from mixed audio waveforms. Discover optimal formats and bitrates for high-fidelity audio engineering.</p>
+            <a href="#" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Post 4 -->
+        <div class="glass-panel blog-card glow-blue-hover">
+          <div class="blog-image" style="background: linear-gradient(135deg, rgba(0, 136, 255, 0.2), rgba(130, 13, 242, 0.2));">
+            <i class="ph ph-code"></i>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="ph ph-calendar"></i> March 29, 2026</span>
+              <span><i class="ph ph-tag"></i> API</span>
+            </div>
+            <h3>Automating Media Workflows: A Guide to the ConvertX API</h3>
+            <p>Unlock programmatic operations. This guide walks you through generating API tokens, uploading payloads using Node.js/Python, and parsing status results programmatically.</p>
+            <a href="#" class="blog-read-more" style="color: var(--accent-blue);">Read Article <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 10 Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Convert<span>X</span></a>
+          <p>Convert anything. Enhance everything. Powered by AI.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#"><i class="ph ph-github-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../index.html">Convert</a></li>
+            <li><a href="ai-enhance.html">AI Enhance</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="api.html">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="arabic-signature">صمم خصيصاً للمبدعين حول العالم</p>
+        <p class="copyright">&copy; 2026 ConvertX. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- tsParticles for particle background -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  
+  <!-- JavaScript Files -->
+  <script src="../js/navbar.js"></script>
+  <script src="../js/sidebar.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof tsParticles !== 'undefined') {
+        tsParticles.load("particle-background", {
+          fpsLimit: 120,
+          particles: {
+            number: { value: 30, density: { enable: true, area: 800 } },
+            color: { value: ["#E65100", "#0088ff"] },
+            shape: { type: "circle" },
+            opacity: { value: 0.15, random: true },
+            size: { value: { min: 1, max: 3 } },
+            links: { enable: false },
+            move: { enable: true, speed: 0.8 }
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

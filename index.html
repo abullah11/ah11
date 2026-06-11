@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConvertX is an AI-powered universal media conversion platform. Convert video, audio, and images instantly with advanced AI enhancements.">
+  <title>ConvertX - AI-Powered Universal Media Conversion Platform</title>
+  
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/upload.css">
+  <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/conversion.css">
+  <link rel="stylesheet" href="css/queue.css">
+  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/download.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="index.html" class="logo">Convert<span>X</span></a>
+    </div>
+    
+    <ul class="nav-links">
+      <li class="active"><a href="index.html">Convert</a></li>
+      <li><a href="pages/ai-enhance.html">AI Enhance</a></li>
+      
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="pages/ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="pages/ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="pages/ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="pages/ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="pages/tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="pages/tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="pages/tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="pages/tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="pages/blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="pages/help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="pages/api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="pages/api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <li><a href="pages/pricing.html">Pricing</a></li>
+      <li><a href="pages/api.html">API</a></li>
+      <li><a href="pages/dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="pages/login.html" class="btn-login">Login</a>
+      <a href="pages/register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- 02 Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="pages/dashboard.html">
+          <i class="ph ph-layout"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="active expanded">
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-arrows-left-right"></i>
+          <span>Convert</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="index.html?type=video">Video Converter</a></li>
+          <li><a href="index.html?type=audio">Audio Converter</a></li>
+          <li><a href="index.html?type=image">Image Converter</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#video">
+          <i class="ph ph-video-camera"></i>
+          <span>AI Video</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#audio">
+          <i class="ph ph-microphone-stage"></i>
+          <span>AI Audio</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#image">
+          <i class="ph ph-image"></i>
+          <span>AI Image</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/history.html">
+          <i class="ph ph-clock-counter-clockwise"></i>
+          <span>History</span>
+          <span class="badge">12</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/api-keys.html">
+          <i class="ph ph-key"></i>
+          <span>API Keys</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/settings.html">
+          <i class="ph ph-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <!-- 03 Hero Section -->
+    <section class="hero-section" id="hero">
+      <div id="particle-background"></div>
+      <div class="hero-container">
+        <div class="badge-pill">AI-Powered</div>
+        <h1>Convert Anything<br><span>Enhance Everything</span></h1>
+        <p>AI-Powered Universal Media Conversion Platform</p>
+        <div class="hero-buttons">
+          <a href="#upload-section" class="btn-primary">Start Converting <i class="ph ph-arrow-right"></i></a>
+          <a href="pages/ai-enhance.html" class="btn-secondary">AI Enhancement <i class="ph ph-sparkles"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Container -->
+    <div class="content-container" id="upload-section">
+      
+      <!-- 04 Smart Upload Area -->
+      <div class="upload-wrapper">
+        <div class="upload-area glass-panel glow-blue-hover" id="uploadArea">
+          <input type="file" id="fileInput" multiple hidden>
+          <div class="upload-inner">
+            <i class="ph ph-cloud-arrow-up upload-icon"></i>
+            <h3>Drag & drop files here</h3>
+            <p class="upload-subtitle">or <span class="browse-link">click to browse</span></p>
+            <p class="upload-specs">Supports: Video, Audio, Image and more than 1,000 formats (Up to 2GB)</p>
+          </div>
+          
+          <div class="upload-cloud-options">
+            <button class="btn-cloud" id="btnGoogleDrive"><i class="ph ph-google-logo"></i> Google Drive</button>
+            <button class="btn-cloud" id="btnDropbox"><i class="ph ph-dropbox-logo"></i> Dropbox</button>
+            <button class="btn-cloud" id="btnOneDrive"><i class="ph ph-microsoft-onedrive-logo"></i> OneDrive</button>
+            <button class="btn-cloud" id="btnUrl"><i class="ph ph-link"></i> URL Import</button>
+          </div>
+        </div>
+
+        <!-- Upload Flow Timeline -->
+        <div class="upload-flow">
+          <div class="flow-step active">
+            <div class="flow-icon"><i class="ph ph-cloud-arrow-up"></i></div>
+            <span>Upload</span>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step" id="flowStepAnalysis">
+            <div class="flow-icon"><i class="ph ph-cpu"></i></div>
+            <span>Analysis Engine</span>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step" id="flowStepDetect">
+            <div class="flow-icon"><i class="ph ph-check-circle"></i></div>
+            <span>Detect Type</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Interaction Grid -->
+      <div class="interactive-grid">
+        
+        <!-- 05 File Analysis Card -->
+        <div class="glass-panel file-card" id="fileAnalysisCard" style="display: none;">
+          <div class="card-header">
+            <h3><i class="ph ph-file-text"></i> File Analysis</h3>
+          </div>
+          <div class="analysis-body">
+            <div class="file-preview-box">
+              <div class="file-thumbnail" id="analysisThumbnail">
+                <i class="ph ph-film"></i>
+              </div>
+              <div class="file-meta">
+                <h4 id="analysisFileName">Nature Video.mp4</h4>
+                <p class="file-sub" id="analysisFileType">Video File - MP4</p>
+                <div class="meta-grid">
+                  <div class="meta-item"><span>Size</span><strong id="analysisFileSize">124.6 MB</strong></div>
+                  <div class="meta-item"><span>Resolution</span><strong id="analysisFileRes">1920 x 1080</strong></div>
+                  <div class="meta-item"><span>Duration</span><strong id="analysisFileDuration">00:02:45</strong></div>
+                  <div class="meta-item"><span>Codec</span><strong id="analysisFileCodec">H.264 / AVC</strong></div>
+                  <div class="meta-item"><span>Quality</span><strong id="analysisFileQuality">High</strong></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="ai-score-box">
+              <div class="score-circle">
+                <svg viewBox="0 0 36 36" class="circular-chart orange">
+                  <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="circle" stroke-dasharray="92, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage">92<span>/100</span></div>
+              </div>
+              <div class="score-label">AI Score</div>
+              <div class="badge-success">Excellent</div>
+              <button class="btn-secondary btn-sm" style="margin-top: 10px; padding: 6px 12px; font-size: 0.8rem;">Details</button>
+            </div>
+          </div>
+          
+          <div class="ai-suggestions">
+            <h5>AI Suggestions</h5>
+            <ul>
+              <li><i class="ph ph-trend-up"></i> Upscale to 4K for better clarity</li>
+              <li><i class="ph ph-lightning"></i> Increase bitrate for better quality</li>
+              <li><i class="ph ph-wave-sine"></i> Remove background noise and grain</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 06 Dynamic Conversion Panels -->
+        <div class="conversion-panels-wrapper" id="conversionPanel" style="display: none;">
+          
+          <!-- Video Conversion Panel -->
+          <div class="glass-panel panel-content" id="videoPanel" style="display: none;">
+            <div class="card-header">
+              <h3><i class="ph ph-film"></i> Video Conversion Settings</h3>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>Format</label>
+                <select id="videoFormat">
+                  <option value="MP4" selected>MP4</option>
+                  <option value="WEBM">WEBM</option>
+                  <option value="MKV">MKV</option>
+                  <option value="MOV">MOV</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Resolution</label>
+                <select id="videoResolution">
+                  <option value="4K">3840 x 2160 (4K)</option>
+                  <option value="1080p" selected>1920 x 1080 (FHD)</option>
+                  <option value="720p">1280 x 720 (HD)</option>
+                  <option value="480p">854 x 480 (SD)</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Codec</label>
+                <select id="videoCodec">
+                  <option value="h264" selected>H.264</option>
+                  <option value="hevc">H.265 / HEVC</option>
+                  <option value="vp9">VP9</option>
+                  <option value="av1">AV1</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Frame Rate</label>
+                <select id="videoFPS">
+                  <option value="60">60 FPS</option>
+                  <option value="30" selected>30 FPS</option>
+                  <option value="24">24 FPS</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Bitrate</label>
+                <select id="videoBitrate">
+                  <option value="12000">12000 kbps</option>
+                  <option value="8000" selected>8000 kbps</option>
+                  <option value="5000">5000 kbps</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Quality</label>
+                <select id="videoQuality">
+                  <option value="highest">Highest (Lossless)</option>
+                  <option value="high" selected>High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low (Compressed)</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="toggles-row">
+              <div class="toggle-item">
+                <span>Preserve Audio</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>Hardware Acceleration</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="advanced-accordion">
+              <div class="accordion-header">Advanced Settings <i class="ph ph-caret-down"></i></div>
+              <div class="accordion-content">
+                <div class="settings-grid" style="padding-top: 10px;">
+                  <div class="setting-item">
+                    <label>Aspect Ratio</label>
+                    <select><option>Original</option><option>16:9</option><option>4:3</option><option>1:1</option></select>
+                  </div>
+                  <div class="setting-item">
+                    <label>Color Space</label>
+                    <select><option>sRGB</option><option>bt709</option><option>HDR</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-primary w-100 btn-convert-trigger" style="margin-top: 20px; justify-content: center;">Convert Now</button>
+          </div>
+          
+          <!-- Audio Conversion Panel -->
+          <div class="glass-panel panel-content" id="audioPanel" style="display: none;">
+            <div class="card-header">
+              <h3><i class="ph ph-music-notes"></i> Audio Conversion Settings</h3>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>Format</label>
+                <select id="audioFormat">
+                  <option value="MP3" selected>MP3</option>
+                  <option value="WAV">WAV</option>
+                  <option value="FLAC">FLAC</option>
+                  <option value="AAC">AAC</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Bitrate</label>
+                <select id="audioBitrate">
+                  <option value="320" selected>320 kbps</option>
+                  <option value="256">256 kbps</option>
+                  <option value="192">192 kbps</option>
+                  <option value="128">128 kbps</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Sample Rate</label>
+                <select id="audioSampleRate">
+                  <option value="48">48.0 kHz</option>
+                  <option value="44.1" selected>44.1 kHz</option>
+                  <option value="32">32.0 kHz</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Channels</label>
+                <select id="audioChannels">
+                  <option value="stereo" selected>Stereo</option>
+                  <option value="mono">Mono</option>
+                  <option value="surround">5.1 Surround</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="toggles-row">
+              <div class="toggle-item">
+                <span>Fade In/Out</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="advanced-accordion">
+              <div class="accordion-header">Advanced Settings <i class="ph ph-caret-down"></i></div>
+              <div class="accordion-content">
+                <div class="settings-grid" style="padding-top: 10px;">
+                  <div class="setting-item">
+                    <label>Volume Boost</label>
+                    <select><option>None</option><option>+20%</option><option>+50%</option></select>
+                  </div>
+                  <div class="setting-item">
+                    <label>Normalization</label>
+                    <select><option>EBU R128</option><option>Peak</option><option>None</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-primary w-100 btn-convert-trigger" style="margin-top: 20px; justify-content: center;">Convert Now</button>
+          </div>
+
+          <!-- Image Conversion Panel -->
+          <div class="glass-panel panel-content" id="imagePanel" style="display: none;">
+            <div class="card-header">
+              <h3><i class="ph ph-image"></i> Image Conversion Settings</h3>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>Format</label>
+                <select id="imageFormat">
+                  <option value="PNG" selected>PNG</option>
+                  <option value="JPEG">JPEG</option>
+                  <option value="WEBP">WEBP</option>
+                  <option value="HEIC">HEIC</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Quality</label>
+                <select id="imageQuality">
+                  <option value="100" selected>100% (Lossless)</option>
+                  <option value="90">90%</option>
+                  <option value="80">80%</option>
+                  <option value="70">70%</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Resolution (DPI)</label>
+                <select id="imageDPI">
+                  <option value="300" selected>300 DPI</option>
+                  <option value="150">150 DPI</option>
+                  <option value="72">72 DPI</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Resize</label>
+                <select id="imageResize">
+                  <option value="original" selected>Original</option>
+                  <option value="1080p">Scale to 1920x1080</option>
+                  <option value="720p">Scale to 1280x720</option>
+                  <option value="custom">Custom Dimensions</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Color Profile</label>
+                <select id="imageProfile">
+                  <option value="srgb" selected>sRGB</option>
+                  <option value="adobe">Adobe RGB</option>
+                  <option value="displayp3">Display P3</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="toggles-row">
+              <div class="toggle-item">
+                <span>Maintain Metadata</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>Optimize File Size</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="advanced-accordion">
+              <div class="accordion-header">Advanced Settings <i class="ph ph-caret-down"></i></div>
+              <div class="accordion-content">
+                <div class="settings-grid" style="padding-top: 10px;">
+                  <div class="setting-item">
+                    <label>Color Depth</label>
+                    <select><option>8-bit</option><option>16-bit</option></select>
+                  </div>
+                  <div class="setting-item">
+                    <label>Compression</label>
+                    <select><option>Standard</option><option>Max</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-primary w-100 btn-convert-trigger" style="margin-top: 20px; justify-content: center;">Convert Now</button>
+          </div>
+          
+        </div>
+        
+      </div> <!-- End Interactive Grid -->
+
+      <!-- 07 File Queue -->
+      <div class="glass-panel queue-card" id="fileQueueCard" style="display: none;">
+        <div class="queue-header">
+          <h3><i class="ph ph-list-numbers"></i> Queue</h3>
+          <button class="btn-clear-all" id="btnClearQueue"><i class="ph ph-trash"></i> Clear All</button>
+        </div>
+        <ul class="queue-list" id="queueList">
+          <!-- Populated by JS -->
+        </ul>
+        <div class="queue-footer">
+          <span id="queueItemsCount">0 files in queue</span>
+          <button class="btn-secondary btn-sm" id="btnPauseQueue">Pause All</button>
+        </div>
+      </div>
+
+      <!-- 08 Conversion Progress -->
+      <div class="glass-panel progress-card" id="conversionProgressCard" style="display: none;">
+        <div class="card-header">
+          <h3><i class="ph ph-arrows-clockwise"></i> Conversion Progress</h3>
+        </div>
+        <div class="progress-body">
+          <div class="progress-ring-wrapper">
+            <svg class="progress-ring-svg" viewBox="0 0 160 160">
+              <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+              <circle class="ring-fill" id="progressRingCircle" cx="80" cy="80" r="70" stroke-dasharray="440" stroke-dashoffset="440"></circle>
+            </svg>
+            <div class="progress-ring-text">
+              <span id="progressPercentNum">0%</span>
+              <p>Converting</p>
+            </div>
+          </div>
+          
+          <div class="progress-details">
+            <h4 id="progressFileName">Nature.mp4</h4>
+            <p class="progress-res-flow" id="progressFlowDetails">1920x1080 &rarr; 3840x2160 (4K)</p>
+            
+            <div class="stats-row">
+              <div class="stat-box">
+                <span>Current Stage</span>
+                <strong id="progressStage">Uploading</strong>
+              </div>
+              <div class="stat-box">
+                <span>Remaining Time</span>
+                <strong id="progressTime">00:01:25</strong>
+              </div>
+              <div class="stat-box">
+                <span>Speed</span>
+                <strong id="progressSpeed">45.6 MB/s</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline steps in progress -->
+        <div class="progress-timeline">
+          <div class="timeline-step active" id="stepUpload">
+            <div class="dot"></div>
+            <span>Uploading</span>
+          </div>
+          <div class="timeline-step" id="stepAnalyze">
+            <div class="dot"></div>
+            <span>Analyzing</span>
+          </div>
+          <div class="timeline-step" id="stepConvert">
+            <div class="dot"></div>
+            <span>Converting</span>
+          </div>
+          <div class="timeline-step" id="stepOptimize">
+            <div class="dot"></div>
+            <span>Optimizing</span>
+          </div>
+          <div class="timeline-step" id="stepComplete">
+            <div class="dot"></div>
+            <span>Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 Download Center -->
+      <div class="glass-panel download-card" id="downloadCenterCard" style="display: none;">
+        <div class="success-icon-wrapper">
+          <div class="success-icon-bg">
+            <i class="ph ph-check"></i>
+          </div>
+        </div>
+        
+        <h2>Conversion Completed!</h2>
+        <p id="downloadCardMeta">3 files converted successfully</p>
+        
+        <!-- Completed Files List -->
+        <ul id="downloadFilesList" style="list-style: none; padding: 0; margin: 10px 0 20px; width: 100%; display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto;">
+          <!-- Populated dynamically -->
+        </ul>
+        
+        <div class="download-actions-grid">
+          <button class="btn-primary" id="btnDownloadAll"><i class="ph ph-download-simple"></i> Download All</button>
+          <button class="btn-secondary" id="btnDownloadZip"><i class="ph ph-file-zip"></i> Download ZIP</button>
+          <button class="btn-secondary" id="btnShareLink"><i class="ph ph-share-network"></i> Share Link</button>
+          <button class="btn-secondary btn-danger-hover" id="btnDeleteAll"><i class="ph ph-trash"></i> Delete All</button>
+        </div>
+      </div>
+
+    </div> <!-- End Content Container -->
+
+    <!-- 10 Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Convert<span>X</span></a>
+          <p>Convert anything. Enhance everything. Powered by AI.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#"><i class="ph ph-github-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html">Convert</a></li>
+            <li><a href="pages/ai-enhance.html">AI Enhance</a></li>
+            <li><a href="pages/tools.html">Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="pages/blog.html">Blog</a></li>
+            <li><a href="pages/help.html">Help Center</a></li>
+            <li><a href="pages/api.html">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <li><a href="pages/careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="arabic-signature">صمم خصيصاً للمبدعين حول العالم</p>
+        <p class="copyright">&copy; 2026 ConvertX. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- tsParticles for particle background -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  
+  <!-- JavaScript Files -->
+  <script src="js/navbar.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/download.js"></script>
+
+</body>
+</html>

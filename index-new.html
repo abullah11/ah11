@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConvertX is an AI-powered universal media conversion platform. Convert video, audio, and images instantly with advanced AI enhancements.">
+  <title>ConvertX - AI-Powered Universal Media Conversion Platform</title>
+
+  <!-- Preconnect to external domains for better performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/upload.css">
+  <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/conversion.css">
+  <link rel="stylesheet" href="css/queue.css">
+  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/download.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <!-- Critical CSS for above-the-fold content -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #05050a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      background: rgba(13, 14, 21, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      will-change: background, box-shadow;
+    }
+
+    .navbar.scrolled {
+      background: rgba(8, 9, 14, 0.95);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 250px;
+      height: calc(100vh - 70px);
+      background: rgba(13, 14, 21, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 99;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: width, transform;
+    }
+
+    .sidebar.collapsed {
+      width: 75px;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding-top: 70px;
+      min-height: 100vh;
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: calc(100% - 250px);
+    }
+
+    .main-content.sidebar-collapsed {
+      margin-left: 75px;
+      width: calc(100% - 75px);
+    }
+
+    .hero-section {
+      padding: 120px 20px 60px;
+      position: relative;
+      overflow: hidden;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-area {
+      margin-top: 40px;
+      padding: 40px;
+      border: 2px dashed rgba(230, 81, 0, 0.3);
+      border-radius: 12px;
+      text-align: center;
+      background: rgba(13, 14, 21, 0.5);
+      transition: all 0.3s ease;
+      will-change: border-color, background;
+    }
+
+    .upload-area:hover {
+      border-color: rgba(230, 81, 0, 0.6);
+      background: rgba(13, 14, 21, 0.7);
+    }
+
+    /* Loading animation */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 5, 10, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+      .hero-section {
+        padding: 100px 15px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">Convert<span style="color: #E65100;">X</span></div>
+      <div class="loader-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle">
+        <i class="ph ph-list"></i>
+      </button>
+      <a href="index.html" class="logo">Convert<span>X</span></a>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active"><a href="index.html">Convert</a></li>
+      <li><a href="pages/ai-enhance.html">AI Enhance</a></li>
+
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="pages/ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="pages/ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="pages/ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="pages/ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="pages/tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="pages/tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="pages/tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="pages/tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="pages/blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="pages/help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="pages/api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="pages/api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="pages/pricing.html">Pricing</a></li>
+      <li><a href="pages/api.html">API</a></li>
+      <li><a href="pages/dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="pages/login.html" class="btn-login">Login</a>
+      <a href="pages/register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li class="active expanded">
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-arrows-left-right"></i>
+          <span>Convert</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="index.html?type=video">Video Converter</a></li>
+          <li><a href="index.html?type=audio">Audio Converter</a></li>
+          <li><a href="index.html?type=image">Image Converter</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#video">
+          <i class="ph ph-video-camera"></i>
+          <span>AI Video</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#audio">
+          <i class="ph ph-microphone-stage"></i>
+          <span>AI Audio</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/ai-enhance.html#image">
+          <i class="ph ph-image"></i>
+          <span>AI Image</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/history.html">
+          <i class="ph ph-clock-counter-clockwise"></i>
+          <span>History</span>
+          <span class="badge">12</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/api-keys.html">
+          <i class="ph ph-key"></i>
+          <span>API Keys</span>
+        </a>
+      </li>
+      <li>
+        <a href="pages/settings.html">
+          <i class="ph ph-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div id="particle-background"></div>
+      <div class="hero-container">
+        <div class="badge-pill">AI-Powered</div>
+        <h1>Convert Anything<br><span>Enhance Everything</span></h1>
+        <p>AI-Powered Universal Media Conversion Platform</p>
+        <div class="hero-buttons">
+          <a href="#upload-section" class="btn-primary">Start Converting <i class="ph ph-arrow-right"></i></a>
+          <a href="pages/ai-enhance.html" class="btn-secondary">AI Enhancement <i class="ph ph-sparkles"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Container -->
+    <div class="content-container" id="upload-section">
+      <!-- Smart Upload Area -->
+      <div class="upload-wrapper">
+        <div class="upload-area glass-panel glow-blue-hover" id="uploadArea">
+          <input type="file" id="fileInput" multiple hidden>
+          <div class="upload-inner">
+            <i class="ph ph-cloud-arrow-up upload-icon"></i>
+            <h3>Drag & drop files here</h3>
+            <p class="upload-subtitle">or <span class="browse-link">click to browse</span></p>
+            <p class="upload-specs">Supports: Video, Audio, Image and more than 1,000 formats (Up to 2GB)</p>
+          </div>
+
+          <div class="upload-cloud-options">
+            <button class="btn-cloud" id="btnGoogleDrive"><i class="ph ph-google-logo"></i> Google Drive</button>
+            <button class="btn-cloud" id="btnDropbox"><i class="ph ph-dropbox-logo"></i> Dropbox</button>
+            <button class="btn-cloud" id="btnOneDrive"><i class="ph ph-microsoft-onedrive-logo"></i> OneDrive</button>
+            <button class="btn-cloud" id="btnUrl"><i class="ph ph-link"></i> URL Import</button>
+          </div>
+        </div>
+
+        <!-- Upload Flow Timeline -->
+        <div class="upload-flow">
+          <div class="flow-step active">
+            <div class="flow-icon"><i class="ph ph-cloud-arrow-up"></i></div>
+            <span>Upload</span>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step" id="flowStepAnalysis">
+            <div class="flow-icon"><i class="ph ph-cpu"></i></div>
+            <span>Analysis Engine</span>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step" id="flowStepDetect">
+            <div class="flow-icon"><i class="ph ph-check-circle"></i></div>
+            <span>Detect Type</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Interaction Grid -->
+      <div class="interactive-grid">
+        <!-- File Analysis Card -->
+        <div class="glass-panel file-card" id="fileAnalysisCard" style="display: none;">
+          <div class="card-header">
+            <h3><i class="ph ph-file-text"></i> File Analysis</h3>
+          </div>
+          <div class="analysis-body">
+            <div class="file-preview-box">
+              <div class="file-thumbnail" id="analysisThumbnail">
+                <i class="ph ph-film"></i>
+              </div>
+              <div class="file-meta">
+                <h4 id="analysisFileName">Nature Video.mp4</h4>
+                <p class="file-sub" id="analysisFileType">Video File - MP4</p>
+                <div class="meta-grid">
+                  <div class="meta-item"><span>Size</span><strong id="analysisFileSize">124.6 MB</strong></div>
+                  <div class="meta-item"><span>Resolution</span><strong id="analysisFileRes">1920 x 1080</strong></div>
+                  <div class="meta-item"><span>Duration</span><strong id="analysisFileDuration">00:02:45</strong></div>
+                  <div class="meta-item"><span>Codec</span><strong id="analysisFileCodec">H.264 / AVC</strong></div>
+                  <div class="meta-item"><span>Quality</span><strong id="analysisFileQuality">High</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <a href="index.html" class="logo">Convert<span>X</span></a>
+        <p>AI-Powered Universal Media Conversion Platform</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html">Features</a></li>
+            <li><a href="pages/tools.html">Tools</a></li>
+            <li><a href="pages/pricing.html">Pricing</a></li>
+            <li><a href="pages/api.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="pages/blog.html">Blog</a></li>
+            <li><a href="pages/help.html">Help Center</a></li>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="pages/terms.html">Terms of Service</a></li>
+            <li><a href="pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="pages/cookies.html">Cookie Policy</a></li>
+            <li><a href="pages/security.html">Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#"><i class="ph ph-facebook-logo"></i> Facebook</a></li>
+            <li><a href="#"><i class="ph ph-twitter-logo"></i> Twitter</a></li>
+            <li><a href="#"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+            <li><a href="#"><i class="ph ph-linkedin-logo"></i> LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2023 ConvertX. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Files -->
+  <script src="js/main.js" defer></script>
+  <script src="js/page-loader.js" defer></script>
+  <script>
+    // Initialize page loader
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hide loader after page is fully loaded
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('loader').classList.add('hidden');
+        }, 300);
+      });
+
+      // Initialize page-specific functionality
+      initializePage();
+    });
+
+    function initializePage() {
+      // Page-specific initialization code
+      const uploadArea = document.getElementById('uploadArea');
+      if (uploadArea) {
+        // Initialize drag and drop functionality
+        initializeDragAndDrop(uploadArea);
+      }
+
+      // Initialize any other page-specific functionality
+    }
+
+    function initializeDragAndDrop(element) {
+      // Prevent default drag behaviors
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        element.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+      });
+
+      // Highlight drop area when item is dragged over it
+      ['dragenter', 'dragover'].forEach(eventName => {
+        element.addEventListener(eventName, highlight, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        element.addEventListener(eventName, unhighlight, false);
+      });
+
+      // Handle dropped files
+      element.addEventListener('drop', handleDrop, false);
+
+      // Handle file input change
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', handleFileSelect, false);
+      }
+
+      // Handle browse link click
+      const browseLink = element.querySelector('.browse-link');
+      if (browseLink) {
+        browseLink.addEventListener('click', () => {
+          fileInput.click();
+        });
+      }
+    }
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    function highlight(e) {
+      document.getElementById('uploadArea').classList.add('highlight');
+    }
+
+    function unhighlight(e) {
+      document.getElementById('uploadArea').classList.remove('highlight');
+    }
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+
+      handleFiles(files);
+    }
+
+    function handleFileSelect(e) {
+      const files = e.target.files;
+      handleFiles(files);
+    }
+
+    function handleFiles(files) {
+      ([...files]).forEach(uploadFile);
+    }
+
+    function uploadFile(file) {
+      // Show file analysis card
+      const analysisCard = document.getElementById('fileAnalysisCard');
+      if (analysisCard) {
+        analysisCard.style.display = 'block';
+      }
+
+      // Update file info
+      document.getElementById('analysisFileName').textContent = file.name;
+      document.getElementById('analysisFileSize').textContent = formatFileSize(file.size);
+
+      // Update thumbnail based on file type
+      const thumbnail = document.getElementById('analysisThumbnail');
+      if (file.type.startsWith('video/')) {
+        thumbnail.innerHTML = '<i class="ph ph-film"></i>';
+      } else if (file.type.startsWith('audio/')) {
+        thumbnail.innerHTML = '<i class="ph ph-music-notes"></i>';
+      } else if (file.type.startsWith('image/')) {
+        thumbnail.innerHTML = '<i class="ph ph-image"></i>';
+      }
+
+      // Update file type
+      let fileType = 'Unknown File';
+      if (file.type.startsWith('video/')) {
+        fileType = 'Video File';
+      } else if (file.type.startsWith('audio/')) {
+        fileType = 'Audio File';
+      } else if (file.type.startsWith('image/')) {
+        fileType = 'Image File';
+      }
+
+      document.getElementById('analysisFileType').textContent = `${fileType} - ${file.name.split('.').pop().toUpperCase()}`;
+
+      // Update flow steps
+      document.getElementById('flowStepAnalysis').classList.add('active');
+      document.getElementById('flowStepDetect').classList.add('active');
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+  </script>
+</body>
+</html>

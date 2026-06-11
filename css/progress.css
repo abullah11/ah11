@@ -1,0 +1,208 @@
+.progress-card {
+  width: 100%;
+}
+
+.progress-body {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.progress-ring-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.progress-ring-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke: var(--accent-orange);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.3s ease;
+  filter: drop-shadow(0 0 5px rgba(230, 81, 0, 0.5));
+}
+
+.progress-ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress-ring-text span {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.progress-ring-text p {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.progress-details {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-details h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.progress-res-flow {
+  font-size: 0.9rem;
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-box span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-box strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Horizontal Timeline Progress */
+.progress-timeline {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 0 0 12px 12px;
+  position: relative;
+}
+
+.progress-timeline::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 1;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  text-align: center;
+}
+
+.timeline-step .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px var(--bg-primary);
+  transition: all 0.3s ease;
+}
+
+.timeline-step span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+/* Active and Completed States */
+.timeline-step.active span {
+  color: var(--accent-orange);
+}
+
+.timeline-step.active .dot {
+  border-color: var(--accent-orange);
+  background: #fff;
+  box-shadow: 0 0 10px rgba(230, 81, 0, 0.6), 0 0 0 3px var(--bg-primary);
+}
+
+.timeline-step.completed span {
+  color: var(--success);
+}
+
+.timeline-step.completed .dot {
+  border-color: var(--success);
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--bg-primary);
+}
+
+@media (max-width: 576px) {
+  .progress-timeline {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 30px;
+    gap: 15px;
+  }
+  .progress-timeline::before {
+    top: 25px;
+    bottom: 25px;
+    left: 39px;
+    width: 2px;
+    height: calc(100% - 50px);
+  }
+  .timeline-step {
+    flex-direction: row;
+    gap: 15px;
+    text-align: left;
+  }
+}

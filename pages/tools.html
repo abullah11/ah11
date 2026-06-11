@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access the ConvertX Tools Hub. Compress media files, create custom GIFs, edit file metadata, and convert formats in bulk quickly and easily.">
+  <title>Tools Hub - ConvertX</title>
+  
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="../index.html" class="logo">Convert<span>X</span></a>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="../index.html">Convert</a></li>
+      <li><a href="ai-enhance.html">AI Enhance</a></li>
+      
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="../index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="../index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="../index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="../index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="api.html">API</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- 02 Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html">
+          <i class="ph ph-layout"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-arrows-left-right"></i>
+          <span>Convert</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="../index.html?type=video">Video Converter</a></li>
+          <li><a href="../index.html?type=audio">Audio Converter</a></li>
+          <li><a href="../index.html?type=image">Image Converter</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="ai-enhance.html#video">
+          <i class="ph ph-video-camera"></i>
+          <span>AI Video</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#audio">
+          <i class="ph ph-microphone-stage"></i>
+          <span>AI Audio</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#image">
+          <i class="ph ph-image"></i>
+          <span>AI Image</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="history.html">
+          <i class="ph ph-clock-counter-clockwise"></i>
+          <span>History</span>
+          <span class="badge">12</span>
+        </a>
+      </li>
+      <li>
+        <a href="api-keys.html">
+          <i class="ph ph-key"></i>
+          <span>API Keys</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html">
+          <i class="ph ph-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div id="particle-background"></div>
+      <div class="hero-container">
+        <div class="badge-pill">Utilities</div>
+        <h1>Tools Hub</h1>
+        <p>A full set of handy media utility tools for fast workflows.</p>
+      </div>
+    </section>
+
+    <div class="content-container">
+      
+      <!-- 15 Tools Hub Grid -->
+      <div class="tools-grid">
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="GIF Maker">
+          <div class="tool-icon-wrapper"><i class="ph ph-gif"></i></div>
+          <h3>GIF Maker</h3>
+          <p>Create high quality GIFs from videos or image series.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Compressor">
+          <div class="tool-icon-wrapper"><i class="ph ph-file-zip"></i></div>
+          <h3>Compressor</h3>
+          <p>Reduce file size for images, videos, or documents.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Background Remover">
+          <div class="tool-icon-wrapper"><i class="ph ph-user-focus"></i></div>
+          <h3>Background Remover</h3>
+          <p>Remove backgrounds from portraits or object photos.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Metadata Editor">
+          <div class="tool-icon-wrapper"><i class="ph ph-info"></i></div>
+          <h3>Metadata Editor</h3>
+          <p>Edit metadata, EXIF, titles, and authors tag data.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Waveform Generator">
+          <div class="tool-icon-wrapper"><i class="ph ph-waveform"></i></div>
+          <h3>Waveform Generator</h3>
+          <p>Generate beautiful visual waveforms from audio clips.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Thumbnail Generator">
+          <div class="tool-icon-wrapper"><i class="ph ph-scissors"></i></div>
+          <h3>Thumbnail Generator</h3>
+          <p>Extract frames or create custom thumbnail pictures.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="Watermark Tool">
+          <div class="tool-icon-wrapper"><i class="ph ph-copyright"></i></div>
+          <h3>Watermark Tool</h3>
+          <p>Add text or logo watermarks to your files.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+
+        <div class="tool-card glass-panel glow-blue-hover" data-tool="OCR Extractor">
+          <div class="tool-icon-wrapper"><i class="ph ph-textbox"></i></div>
+          <h3>OCR Extractor</h3>
+          <p>Extract searchable text from image scans or PDFs.</p>
+          <span class="tool-action-label">Open Tool &rarr;</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 10 Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Convert<span>X</span></a>
+          <p>Convert anything. Enhance everything. Powered by AI.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#"><i class="ph ph-github-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../index.html">Convert</a></li>
+            <li><a href="ai-enhance.html">AI Enhance</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="api.html">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="arabic-signature">صمم خصيصاً للمبدعين حول العالم</p>
+        <p class="copyright">&copy; 2026 ConvertX. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- tsParticles for particle background -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  
+  <!-- JavaScript Files -->
+  <script src="../js/navbar.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Particles
+      if (typeof tsParticles !== 'undefined') {
+        tsParticles.load("particle-background", {
+          fpsLimit: 120,
+          particles: {
+            number: { value: 30, density: { enable: true, area: 800 } },
+            color: { value: ["#0088ff", "#820df2"] },
+            shape: { type: "circle" },
+            opacity: { value: 0.15, random: true },
+            size: { value: { min: 1, max: 3 } },
+            links: { enable: false },
+            move: { enable: true, speed: 0.6 }
+          }
+        });
+      }
+
+      // Card clicks
+      const cards = document.querySelectorAll('.tool-card');
+      cards.forEach(c => {
+        c.addEventListener('click', () => {
+          const tool = c.getAttribute('data-tool');
+          alert(`Opening ${tool}... Redirecting to files converter portal.`);
+          window.location.href = '../index.html';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

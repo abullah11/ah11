@@ -1,0 +1,191 @@
+.content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.upload-wrapper {
+  width: 100%;
+}
+
+.upload-area {
+  padding: 60px 40px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-style: dashed;
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.upload-area:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glass-glow-blue);
+}
+
+.upload-area.dragover {
+  border-color: var(--accent-orange);
+  background: rgba(230, 81, 0, 0.05);
+  box-shadow: var(--glass-glow-orange);
+}
+
+.upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.upload-icon {
+  font-size: 3.5rem;
+  color: var(--accent-blue);
+  filter: drop-shadow(0 0 10px rgba(0, 136, 255, 0.3));
+}
+
+.upload-area h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.upload-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.upload-subtitle .browse-link {
+  color: var(--accent-blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.upload-specs {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* Cloud Storage buttons */
+.upload-cloud-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.btn-cloud {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-cloud:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-cloud i {
+  font-size: 1.1rem;
+}
+
+#btnGoogleDrive i { color: #ea4335; }
+#btnDropbox i { color: #0061ff; }
+#btnOneDrive i { color: #0078d4; }
+#btnUrl i { color: #10b981; }
+
+/* Upload Flow Timeline */
+.upload-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.flow-step.active {
+  color: #fff;
+}
+
+.flow-step.active .flow-icon {
+  background: rgba(0, 136, 255, 0.1);
+  color: var(--accent-blue);
+  border-color: rgba(0, 136, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 136, 255, 0.2);
+}
+
+.flow-step.completed {
+  color: var(--success);
+}
+
+.flow-step.completed .flow-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.flow-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.flow-line {
+  flex: 0 1 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1px;
+  transition: background 0.3s ease;
+}
+
+.flow-line.active {
+  background: var(--accent-blue);
+}
+
+@media (max-width: 576px) {
+  .upload-area {
+    padding: 30px 20px;
+  }
+  .upload-flow {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+    gap: 8px;
+  }
+  .flow-line {
+    display: none;
+  }
+}

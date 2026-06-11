@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to your ConvertX account to access advanced conversion options, file queues, settings, and developer api keys.">
+  <title>Login - ConvertX</title>
+  
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/login-register.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="../index.html" class="logo">Convert<span>X</span></a>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="../index.html">Convert</a></li>
+      <li><a href="ai-enhance.html">AI Enhance</a></li>
+      
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="../index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="../index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="../index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="../index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="api.html">API</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="btn-login active">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content" style="margin-left: 0; padding-top: 80px;">
+    <div id="particle-background" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;"></div>
+
+    <div class="auth-wrapper">
+      <div class="auth-card glass-panel glow-orange-hover">
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to your ConvertX account to continue</p>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-icon-wrapper">
+              <i class="ph ph-envelope"></i>
+              <input type="email" id="email" required placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon-wrapper">
+              <i class="ph ph-lock"></i>
+              <input type="password" id="password" required placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-password-link" id="btnForgot">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In <i class="ph ph-sign-in"></i></button>
+        </form>
+
+        <div class="social-divider">Or continue with</div>
+
+        <div class="social-buttons-grid">
+          <button class="btn-social" id="btnGoogleLogin"><i class="ph ph-google-logo"></i> Google</button>
+          <button class="btn-social" id="btnGithubLogin"><i class="ph ph-github-logo"></i> GitHub</button>
+          <button class="btn-social" id="btnMicrosoftLogin"><i class="ph ph-microsoft-logo"></i> Microsoft</button>
+        </div>
+
+        <div class="auth-footer-link">
+          Don't have an account? <a href="register.html">Register here</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Convert<span>X</span></a>
+          <p>Convert anything. Enhance everything. Powered by AI.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#"><i class="ph ph-github-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../index.html">Convert</a></li>
+            <li><a href="ai-enhance.html">AI Enhance</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="api.html">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="arabic-signature">صمم خصيصاً للمبدعين حول العالم</p>
+        <p class="copyright">&copy; 2026 ConvertX. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- tsParticles for particle background -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+  <!-- JavaScript Files -->
+  <script src="../js/main.js"></script>
+  <script src="../js/login.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Particles
+      if (typeof tsParticles !== 'undefined') {
+        tsParticles.load("particle-background", {
+          fpsLimit: 120,
+          particles: {
+            number: { value: 40, density: { enable: true, area: 800 } },
+            color: { value: ["#E65100", "#820df2"] },
+            shape: { type: "circle" },
+            opacity: { value: 0.15, random: true },
+            size: { value: { min: 1, max: 3 } },
+            links: { enable: false },
+            move: { enable: true, speed: 0.8 }
+          }
+        });
+      }
+
+      // Create loading overlay
+      function createLoadingOverlay() {
+        const overlay = document.createElement('div');
+        overlay.className = 'loading-overlay';
+        overlay.innerHTML = `
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Processing...</div>
+        `;
+        document.body.appendChild(overlay);
+        return overlay;
+      }
+
+      // Remove loading overlay
+      function removeLoadingOverlay(overlay) {
+        overlay.style.opacity = '0';
+        setTimeout(() => {
+          document.body.removeChild(overlay);
+        }, 300);
+      }
+
+      // Show notification instead of alert
+      function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.innerHTML = `
+          <div class="notification-icon">
+            <i class="ph ${type === 'success' ? 'ph-check-circle' : type === 'error' ? 'ph-x-circle' : 'ph-info'}"></i>
+          </div>
+          <div class="notification-message">${message}</div>
+        `;
+        document.body.appendChild(notification);
+        
+        // Animate in
+        setTimeout(() => {
+          notification.style.opacity = '1';
+          notification.style.transform = 'translateY(0)';
+        }, 10);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          notification.style.opacity = '0';
+          notification.style.transform = 'translateY(-20px)';
+          setTimeout(() => {
+            if (notification.parentNode) {
+              document.body.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Submission simulation
+      const loginForm = document.getElementById('loginForm');
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Show loading overlay
+        const loadingOverlay = createLoadingOverlay();
+        
+        // Simulate API call
+        setTimeout(() => {
+          removeLoadingOverlay(loadingOverlay);
+          showNotification('تم تسجيل الدخول بنجاح!\nجاري التحويل إلى لوحة التحكم...', 'success');
+          
+          // Store login state in localStorage
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('userEmail', document.getElementById('email').value);
+          
+          // Redirect with animation
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+        }, 1500);
+      });
+
+      // Forgot click
+      document.getElementById('btnForgot').addEventListener('click', (e) => {
+        e.preventDefault();
+        showNotification('تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.', 'info');
+      });
+
+      // Social clicks
+      document.getElementById('btnGoogleLogin').addEventListener('click', () => {
+        const loadingOverlay = createLoadingOverlay();
+        setTimeout(() => {
+          removeLoadingOverlay(loadingOverlay);
+          showNotification('جاري تسجيل الدخول بواسطة Google...\nتم إنشاء الحساب بنجاح!', 'success');
+          
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('userProvider', 'google');
+          
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+        }, 1500);
+      });
+      
+      document.getElementById('btnGithubLogin').addEventListener('click', () => {
+        const loadingOverlay = createLoadingOverlay();
+        setTimeout(() => {
+          removeLoadingOverlay(loadingOverlay);
+          showNotification('جاري تسجيل الدخول بواسطة GitHub...\nتم إنشاء الحساب بنجاح!', 'success');
+          
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('userProvider', 'github');
+          
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+        }, 1500);
+      });
+    });
+  </script>
+
+</body>
+</html>

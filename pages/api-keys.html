@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your ConvertX API keys. Create, edit, copy, revoke, and track permissions for developer API access tokens securely.">
+  <title>API Keys Management - ConvertX</title>
+  
+  <!-- Phosphor Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/api-keys.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- 01 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="mobileSidebarToggle"><i class="ph ph-list"></i></button>
+      <a href="../index.html" class="logo">Convert<span>X</span></a>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="../index.html">Convert</a></li>
+      <li><a href="ai-enhance.html">AI Enhance</a></li>
+      
+      <!-- Mega Menu Dropdown -->
+      <li class="dropdown">
+        <button class="dropbtn">Tools <i class="ph ph-caret-down"></i></button>
+        <div class="dropdown-content">
+          <div class="row">
+            <div class="column">
+              <h3>Convert</h3>
+              <a href="../index.html?type=video"><i class="ph ph-video-camera"></i> Video Converter</a>
+              <a href="../index.html?type=audio"><i class="ph ph-music-notes"></i> Audio Converter</a>
+              <a href="../index.html?type=image"><i class="ph ph-image"></i> Image Converter</a>
+              <a href="../index.html?type=batch"><i class="ph ph-folders"></i> Batch Convert</a>
+            </div>
+            <div class="column">
+              <h3>AI Enhance</h3>
+              <a href="ai-enhance.html#video"><i class="ph ph-magic-wand"></i> Video AI</a>
+              <a href="ai-enhance.html#audio"><i class="ph ph-microphone-stage"></i> Audio AI</a>
+              <a href="ai-enhance.html#image"><i class="ph ph-sparkles"></i> Image AI</a>
+              <a href="ai-enhance.html"><i class="ph ph-circles-four"></i> All Tools</a>
+            </div>
+            <div class="column">
+              <h3>Tools</h3>
+              <a href="tools.html#compress"><i class="ph ph-file-zip"></i> Compress</a>
+              <a href="tools.html#gif"><i class="ph ph-gif"></i> GIF Maker</a>
+              <a href="tools.html#metadata"><i class="ph ph-info"></i> Metadata Editor</a>
+              <a href="tools.html"><i class="ph ph-dots-three-circle"></i> More Tools</a>
+            </div>
+            <div class="column">
+              <h3>Resources</h3>
+              <a href="blog.html"><i class="ph ph-book-open"></i> Blog</a>
+              <a href="help.html"><i class="ph ph-question"></i> Help Center</a>
+              <a href="api.html"><i class="ph ph-file-text"></i> Documentation</a>
+              <a href="api.html"><i class="ph ph-code"></i> API Reference</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="api.html">API</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+  </nav>
+
+  <!-- 02 Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html">
+          <i class="ph ph-layout"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="submenu-toggle">
+          <i class="ph ph-arrows-left-right"></i>
+          <span>Convert</span>
+          <i class="ph ph-caret-down submenu-toggle-icon"></i>
+        </a>
+        <ul class="submenu">
+          <li><a href="../index.html?type=video">Video Converter</a></li>
+          <li><a href="../index.html?type=audio">Audio Converter</a></li>
+          <li><a href="../index.html?type=image">Image Converter</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="ai-enhance.html#video">
+          <i class="ph ph-video-camera"></i>
+          <span>AI Video</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#audio">
+          <i class="ph ph-microphone-stage"></i>
+          <span>AI Audio</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-enhance.html#image">
+          <i class="ph ph-image"></i>
+          <span>AI Image</span>
+          <span class="badge badge-new">New</span>
+        </a>
+      </li>
+      <li>
+        <a href="history.html">
+          <i class="ph ph-clock-counter-clockwise"></i>
+          <span>History</span>
+          <span class="badge">12</span>
+        </a>
+      </li>
+      <li class="active">
+        <a href="api-keys.html">
+          <i class="ph ph-key"></i>
+          <span>API Keys</span>
+        </a>
+      </li>
+      <li>
+        <a href="settings.html">
+          <i class="ph ph-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+        <i class="ph ph-caret-left"></i>
+        <span>Collapse Menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <div class="api-header-bar">
+      <div class="flex-between" style="width: 100%; flex-wrap: wrap; gap: 15px;">
+        <div>
+          <h1>API Keys</h1>
+          <p>Manage your API keys to integrate ConvertX into your applications.</p>
+        </div>
+        <button class="btn-primary" id="btnCreateKey"><i class="ph ph-plus-circle"></i> Create New Key</button>
+      </div>
+    </div>
+
+    <div class="content-container" style="padding-top: 10px;">
+      
+      <!-- Key creation form widget (hidden by default) -->
+      <div class="glass-panel form-card-wrapper" id="createKeyFormCard" style="display: none; margin-bottom: 25px;">
+        <div class="card-header">
+          <h3>Create New API Key</h3>
+        </div>
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 15px;">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label for="keyNameInput" style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary);">Key Name</label>
+            <input type="text" id="keyNameInput" placeholder="e.g., Mobile App Production" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 10px; color:#fff; outline:none;">
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="btn-secondary" id="btnCancelCreate" style="padding: 8px 16px;">Cancel</button>
+            <button class="btn-primary" id="btnSubmitCreate" style="padding: 8px 20px;">Generate Key</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keys Table Card -->
+      <div class="glass-panel table-card-wrapper">
+        <table class="keys-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Secret Key</th>
+              <th>Created</th>
+              <th>Last Used</th>
+              <th>Status</th>
+              <th style="width: 120px; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="keysTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- 10 Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Convert<span>X</span></a>
+          <p>Convert anything. Enhance everything. Powered by AI.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#"><i class="ph ph-github-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="../index.html">Convert</a></li>
+            <li><a href="ai-enhance.html">AI Enhance</a></li>
+            <li><a href="tools.html">Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="api.html">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="arabic-signature">صمم خصيصاً للمبدعين حول العالم</p>
+        <p class="copyright">&copy; 2026 ConvertX. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript Files -->
+  <script src="../js/navbar.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/api-keys.js"></script>
+
+</body>
+</html>

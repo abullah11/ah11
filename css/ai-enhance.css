@@ -1,0 +1,136 @@
+.ai-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 992px) {
+  .ai-categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-cat-card {
+  padding: 30px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.ai-cat-card i {
+  font-size: 3rem;
+  color: var(--accent-orange);
+  filter: drop-shadow(0 0 10px rgba(230, 81, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.ai-cat-card:hover i {
+  transform: scale(1.1);
+}
+
+.ai-cat-card h3 {
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.ai-cat-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.explore-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* Section detail cards */
+.ai-sections-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.ai-enhance-section-card {
+  width: 100%;
+}
+
+.ai-features-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-feature-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s ease;
+}
+
+.ai-feature-row:last-child {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.ai-feature-row:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.ai-feature-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ai-feature-left i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(230, 81, 0, 0.08);
+  border: 1px solid rgba(230, 81, 0, 0.15);
+  color: var(--accent-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ai-feature-left h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.ai-feature-left p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 576px) {
+  .ai-feature-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+}
